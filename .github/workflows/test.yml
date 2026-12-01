@@ -5,13 +5,9 @@ on:
   workflow_dispatch:
 jobs:
   test:
-    strategy:
-      fail-fast: false
-      matrix:
-        # LiteSVM's linux x64 build crashes on GitHub's x64 runners (std::bad_alloc before any test runs),
-        # see linux-x64-probe.yml. Linux arm64 and macOS are fine.
-        os: [ubuntu-24.04-arm, macos-latest]
-    runs-on: ${{ matrix.os }}
+    # Linux arm64: LiteSVM's linux x64 build crashes on GitHub's x64 runners (std::bad_alloc before any test
+    # runs, see linux-x64-probe.yml). macOS passes too but its hosted runners often sit in the queue.
+    runs-on: ubuntu-24.04-arm
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
