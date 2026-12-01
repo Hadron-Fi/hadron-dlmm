@@ -180,6 +180,9 @@ program. The market price comes from the environment instead of Jupiter. They co
 - `status`'s P&L;
 - retries and partial failures.
 
+They run on macOS and Linux arm64. On Linux x64, LiteSVM itself currently crashes before any test starts
+(`std::bad_alloc`), at least on GitHub's runners. That only affects the tests: the commands don't use LiteSVM.
+
 ## Disclaimer
 
 This is example code, not financial advice. It moves real funds on mainnet. Tokens can lose their value

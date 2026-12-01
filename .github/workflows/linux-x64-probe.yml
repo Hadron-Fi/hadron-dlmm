@@ -1,0 +1,31 @@
+# Manual only (Actions > linux-x64-probe > Run workflow). Runs one test file under gdb on x64 runners to get
+# a native backtrace of the LiteSVM std::bad_alloc crash. Delete once it's sorted.
+name: linux-x64-probe
+on: workflow_dispatch
+jobs:
+  probe:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04, ubuntu-22.04]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: node scripts/fetch-program.mjs
+      - name: machine
+        run: |
+          lscpu | grep -E 'Model name|^CPU\(s\)'
+          echo "avx512: $(grep -o 'avx512[a-z_0-9]*' /proc/cpuinfo | sort -u | tr '\n' ' ')"
+          echo "overcommit: $(cat /proc/sys/vm/overcommit_memory)"; free -m; ldd --version | head -1
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq gdb
+      # threads pool so the crash happens in the process gdb is attached to
+      - name: test under gdb
+        run: |
+          gdb -q -batch -ex "set pagination off" -ex "handle SIGSEGV nostop noprint pass" -ex "handle SIGPIPE nostop noprint pass" \
+            -ex run -ex "bt 40" -ex "info sharedlibrary litesvm" \
+            --args node node_modules/vitest/vitest.mjs run test/open-shift.test.ts --pool=threads --maxWorkers=1

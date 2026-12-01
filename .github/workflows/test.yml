@@ -8,7 +8,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, macos-latest]
+        # LiteSVM's linux x64 build crashes on GitHub's x64 runners (std::bad_alloc before any test runs),
+        # see linux-x64-probe.yml. Linux arm64 and macOS are fine.
+        os: [ubuntu-24.04-arm, macos-latest]
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
