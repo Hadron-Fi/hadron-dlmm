@@ -1,0 +1,41 @@
+{
+  "name": "hadron-range-exit-only",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Run a DLMM-style range on Hadron, open it at the market price, then switch it to sell-only so it exits on the way up.",
+  "type": "module",
+  "scripts": {
+    "create-pool": "tsx --env-file=.env src/commands/create-pool.ts",
+    "open-range": "tsx --env-file=.env src/commands/open-range.ts",
+    "status": "tsx --env-file=.env src/commands/status.ts",
+    "close-bids": "tsx --env-file=.env src/commands/close-bids.ts",
+    "reopen-bids": "tsx --env-file=.env src/commands/reopen-bids.ts",
+    "update-range": "tsx --env-file=.env src/commands/update-range.ts",
+    "add": "tsx --env-file=.env src/commands/add.ts",
+    "remove": "tsx --env-file=.env src/commands/remove.ts",
+    "take-profits": "tsx --env-file=.env src/commands/take-profits.ts",
+    "pause": "tsx --env-file=.env src/commands/pause.ts",
+    "resume": "tsx --env-file=.env src/commands/resume.ts",
+    "exit": "tsx --env-file=.env src/commands/exit.ts",
+    "test": "vitest run",
+    "fetch-program": "node scripts/fetch-program.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "engines": {
+    "node": ">=20.6"
+  },
+  "dependencies": {
+    "@hadron-fi/sdk-v2": "^0.4.2",
+    "@solana/spl-token": "^0.4.14",
+    "@solana/web3.js": "^1.98.4",
+    "bs58": "^6.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.7",
+    "litesvm": "^0.5.0",
+    "tsx": "^4.23.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18"
+  },
+  "license": "Apache-2.0"
+}

@@ -1,0 +1,7 @@
+node_modules/
+.env
+pool.json
+pool.*.json
+*-keypair.json
+test/hadron.so
+test/runs/
